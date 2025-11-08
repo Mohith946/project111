@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Event Management - Home</title>
+  <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+</head>
+<body>
+  <main class="container">
+    <h1>Welcome to Event Management System</h1>
+    <section class="card">
+      <p>
+        <strong>Admin:</strong> Manage and control all events.<br>
+        <strong>Students:</strong> View and register for events.
+      </p>
+      <div class="grid">
+        <a class="card action" th:href="@{/login}">Login</a>
+        <a class="card action" th:href="@{/student/dashboard}">View Events</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

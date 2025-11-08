@@ -1,0 +1,231 @@
+/* assets/css/style.css - Aesthetic and Modern View with 3D Background Effect */
+:root {
+  /* Modern Indigo Palette */
+  --primary-color: #6366f1;    /* Indigo 500 - Main accent */
+  --primary-dark: #4f46e5;     /* Indigo 600 - Hover state */
+  --text-color: #1f2937;       /* Gray 900 - Dark text */
+  --secondary-text-color: #6b7280; /* Gray 500 - Subtle text */
+  --background-color: #f9fafb; /* Gray 50 - Very light background base */
+  --card-background: #ffffff;
+  --border-color: #e5e7eb;     /* Gray 200 */
+  --shadow-color: rgba(17, 24, 39, 0.05);
+  
+  font-family: 'Inter', system-ui, 'Segoe UI', Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  color: var(--text-color);
+  
+  /* --- 3D-Inspired Background Pattern --- */
+  background-color: var(--background-color);
+  background-image: 
+    repeating-linear-gradient(
+      -45deg, 
+      #f1f5f9 0, #f1f5f9 2px, 
+      #f9fafb 2px, #f9fafb 40px
+    ),
+    repeating-linear-gradient(
+      45deg, 
+      #f1f5f9 0, #f1f5f9 2px, 
+      #f9fafb 2px, #f9fafb 40px
+    );
+  background-size: 40px 40px; /* Controls the size of the pattern lines */
+  background-position: 0 0, 10px 10px; /* Slight offset for depth */
+  /* --- End of Background Pattern --- */
+}
+
+.container {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 24px;
+}
+
+/* --- Header Section --- */
+.site-header {
+  background: var(--card-background);
+  border-bottom: 1px solid var(--border-color);
+  padding: 18px 24px;
+  /* Lift the header visually above the patterned background */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08); 
+  position: relative; /* Ensure it stacks correctly */
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-inner h1 a {
+  margin: 0;
+  font-size: 24px;
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  transition: color 0.3s;
+}
+
+.header-inner h1 a:hover {
+  color: var(--primary-dark);
+}
+
+.header-inner nav a {
+  margin-left: 30px;
+  color: var(--secondary-text-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.header-inner nav a:hover {
+  color: var(--primary-color);
+}
+
+/* --- Card & Layout Section (Must be opaque to cover the pattern) --- */
+.card {
+  background: var(--card-background);
+  padding: 40px;
+  border-radius: 16px;
+  /* Deep shadow to make the card appear floating over the pattern */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.08);
+  margin: 25px 0;
+  position: relative; /* Ensure the card is above the background */
+  z-index: 5;
+}
+
+/* Welcome Text Styling */
+.card h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.card p {
+    font-size: 18px;
+    color: var(--secondary-text-color);
+    margin-bottom: 30px;
+}
+
+.grid {
+  display: flex;
+  gap: 20px;
+}
+
+/* --- Action Buttons (Manage Events/Students) --- */
+.card.action {
+  flex: 1; 
+  text-align: center;
+  padding: 25px 20px;
+  text-decoration: none;
+  background: var(--card-background);
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 18px;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 10px rgba(99, 102, 241, 0.1);
+}
+
+.card.action:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(99, 102, 241, 0.3);
+}
+
+/* --- Form Elements --- */
+form {
+  display: grid;
+  gap: 15px;
+}
+
+input, select, button {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-size: 16px;
+  color: var(--text-color);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+button {
+  cursor: pointer;
+  background: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  transition: background 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+/* --- Table Styling --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+table th, table td {
+  padding: 15px; 
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+  font-size: 15px;
+}
+
+table th {
+    background-color: #f3f4f6;
+    font-weight: 600;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+table tbody tr:hover {
+    background-color: #fefeff;
+}
+
+table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+/* --- Footer --- */
+.site-footer {
+  margin-top: 50px;
+  padding: 25px 0;
+  text-align: center;
+  color: var(--secondary-text-color);
+  font-size: 14px;
+  border-top: 1px solid var(--border-color);
+  position: relative;
+  z-index: 5;
+  background-color: var(--background-color); /* To ensure footer covers the pattern slightly */
+}

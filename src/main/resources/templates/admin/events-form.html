@@ -1,0 +1,28 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"><title>Event Form</title>
+  <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+</head>
+<body>
+  <div class="container">
+    <h1 th:text="${event.eventId} != null ? 'Edit Event' : 'Create Event'">Event Form</h1>
+    <form th:action="@{/admin/events}" th:object="${event}" method="post">
+      <label>Event ID</label>
+      <input th:field="*{eventId}" required>
+      <label>Event Name</label>
+      <input th:field="*{eventName}" required>
+      <label>Location</label>
+      <input th:field="*{locationOfEvent}" required>
+      <label>Date</label>
+      <input type="date" th:field="*{eventDate}" required>
+      <label>Start Time</label>
+      <input type="time" th:field="*{startTime}" required>
+      <label>End Time</label>
+      <input type="time" th:field="*{endTime}" required>
+      <button type="submit">Save</button>
+    </form>
+    <p><a th:href="@{/admin/dashboard}">Back</a></p>
+  </div>
+</body>
+</html>

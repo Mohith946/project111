@@ -1,0 +1,35 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"><title>Admin Dashboard</title>
+  <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+</head>
+<body>
+  <div class="container">
+    <h1>Admin Dashboard</h1>
+    <p><a th:href="@{/logout}">Logout</a></p>
+
+    <p><a th:href="@{/admin/events/new}">Create New Event</a></p>
+
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Location</th><th>Date</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr th:each="ev : ${events}">
+          <td th:text="${ev.eventId}">ID</td>
+          <td th:text="${ev.eventName}">Name</td>
+          <td th:text="${ev.locationOfEvent}">Loc</td>
+          <td th:text="${ev.eventDate}">Date</td>
+          <td>
+            <a th:href="@{|/admin/events/edit/${ev.eventId}|}">Edit</a>
+            <form th:action="@{|/admin/events/delete/${ev.eventId}|}" method="post" style="display:inline">
+              <button type="submit" onclick="return confirm('Delete?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p><a th:href="@{/}">Home</a></p>
+  </div>
+</body>
+</html>

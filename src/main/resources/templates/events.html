@@ -1,0 +1,168 @@
+<!-- events.html -->
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Events - Event Management</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+</head>
+<body>
+
+  <div th:replace="fragments/layout :: header"></div>
+
+  <main class="container">
+    <h1>Events</h1>
+
+    <section class="card">
+      <h2>Add Event</h2>
+      <form id="addEventForm">
+        <label>Event ID (integer)</label>
+        <input type="number" name="eventId" required>
+        <label>Event Name</label>
+        <input type="text" name="eventName" required>
+        <label>Location</label>
+        <input type="text" name="locationOfEvent" required>
+        <label>Date</label>
+        <input type="date" name="eventDate" required>
+        <label>Start Time</label>
+        <input type="time" name="startTime" required>
+        <label>End Time</label>
+        <input type="time" name="endTime" required>
+        <button type="submit">Add Event</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Events on Date</h2>
+      <div class="row">
+        <input type="date" id="queryDate">
+        <button id="queryDateBtn">Get Events</button>
+        <button id="refreshEvents">Refresh All</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Events List</h2>
+      <table id="eventsTable">
+        <thead><tr><th>ID</th><th>Name</th><th>Location</th><th>Date</th><th>Start</th><th>End</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Update Location</h2>
+      <form id="updateLocationForm">
+        <label>Event ID</label><input type="number" name="id" required>
+        <label>New Location</label><input type="text" name="loc" required>
+        <button type="submit">Update Location</button>
+      </form>
+    </section>
+
+    <p><a th:href="@{/}">Back to Home</a></p>
+  </main>
+
+  <div th:replace="fragments/layout :: footer"></div>
+
+  <script th:src="@{/assets/js/api.js}"></script>
+  <script>
+    const eventsTableBody = document.querySelector('#eventsTable tbody');
+    const refreshBtn = document.getElementById('refreshEvents');
+    const addForm = document.getElementById('addEventForm');
+    const queryDateBtn = document.getElementById('queryDateBtn');
+    const queryDateInput = document.getElementById('queryDate');
+    const updateLocationForm = document.getElementById('updateLocationForm');
+
+    async function loadAllEvents() {
+      try {
+        const events = await api.get('/events');
+        eventsTableBody.innerHTML = '';
+        events.forEach(ev => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${ev.eventId}</td>
+            <td>${ev.eventName}</td>
+            <td>${ev.locationOfEvent}</td>
+            <td>${ev.eventDate ?? ''}</td>
+            <td>${ev.startTime ?? ''}</td>
+            <td>${ev.endTime ?? ''}</td>
+            <td><button data-id="${ev.eventId}" class="deleteBtn">Delete</button></td>`;
+          eventsTableBody.appendChild(tr);
+        });
+        attachDeleteHandlers();
+      } catch (err) {
+        console.error('Failed to load events', err);
+        alert('Failed to load events. See console.');
+      }
+    }
+
+    function attachDeleteHandlers(){
+      document.querySelectorAll('.deleteBtn').forEach(btn=>{
+        btn.addEventListener('click', async (e)=>{
+          const id = e.target.dataset.id;
+          if(confirm('Delete event '+id+' ?')) {
+            try {
+              await api.del(`/event/${id}`);
+              await loadAllEvents();
+            } catch(err){
+              alert('Delete failed: ' + err);
+            }
+          }
+        });
+      });
+    }
+
+    refreshBtn.addEventListener('click', loadAllEvents);
+    window.addEventListener('load', loadAllEvents);
+
+    addForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(addForm).entries());
+      data.eventId = parseInt(data.eventId);
+      try {
+        await api.post('/event', data);
+        addForm.reset();
+        loadAllEvents();
+      } catch(err){
+        alert('Add failed: ' + err);
+      }
+    });
+
+    queryDateBtn.addEventListener('click', async ()=>{
+      const d = queryDateInput.value;
+      if(!d) return alert('Pick a date first');
+      try {
+        const events = await api.get(`/events/date?date=${d}`);
+        eventsTableBody.innerHTML = '';
+        events.forEach(ev => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${ev.eventId}</td>
+            <td>${ev.eventName}</td>
+            <td>${ev.locationOfEvent}</td>
+            <td>${ev.eventDate ?? ''}</td>
+            <td>${ev.startTime ?? ''}</td>
+            <td>${ev.endTime ?? ''}</td>
+            <td><button data-id="${ev.eventId}" class="deleteBtn">Delete</button></td>`;
+          eventsTableBody.appendChild(tr);
+        });
+        attachDeleteHandlers();
+      } catch(err) {
+        alert('Query failed: ' + err);
+      }
+    });
+
+    updateLocationForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const v = Object.fromEntries(new FormData(updateLocationForm).entries());
+      try {
+        await api.put(`/event/id/${v.id}/location/${encodeURIComponent(v.loc)}`);
+        updateLocationForm.reset();
+        loadAllEvents();
+      } catch(err){
+        alert('Update failed: ' + err);
+      }
+    });
+  </script>
+</body>
+</html>

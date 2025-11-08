@@ -1,0 +1,37 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"><title>Student Dashboard</title>
+  <link rel="stylesheet" th:href="@{/assets/css/style.css}">
+</head>
+<body>
+  <div class="container">
+    <h1>Student Dashboard</h1>
+    <p>Welcome <span th:text="${session.username}">Student</span> | <a th:href="@{/logout}">Logout</a></p>
+
+    <h2>Available Events</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Date</th><th>Register</th></tr></thead>
+      <tbody>
+        <tr th:each="ev : ${events}">
+          <td th:text="${ev.eventId}">id</td>
+          <td th:text="${ev.eventName}">name</td>
+          <td th:text="${ev.eventDate}">date</td>
+          <td>
+            <form th:action="@{|/student/register/${ev.eventId}|}" method="post">
+              <button type="submit">Register</button>
+            </form>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Your Registrations</h3>
+    <ul>
+      <li th:each="r : ${registrations}" th:text="${r.eventId} + ' (registered: ' + ${r.registeredAt} + ')'">reg</li>
+    </ul>
+
+    <p><a th:href="@{/}">Home</a></p>
+  </div>
+</body>
+</html>
